@@ -1,0 +1,43 @@
+{
+  "name": "cp-arg-logistics-platform",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "npm run test:unit && npm run test:int",
+    "test:unit": "vitest run",
+    "test:int": "vitest run --config vitest.integration.config.ts",
+    "test:e2e": "playwright test",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:seed": "ts-node --transpile-only prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "5.18.0",
+    "bcryptjs": "2.4.3",
+    "jose": "5.6.3",
+    "leaflet": "1.9.4",
+    "next": "14.2.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.46.0",
+    "@testing-library/react": "16.0.0",
+    "@types/bcryptjs": "2.4.6",
+    "@types/node": "20.14.12",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.5",
+    "prisma": "5.18.0",
+    "supertest": "7.0.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.5.4",
+    "vitest": "2.0.4"
+  }
+}
