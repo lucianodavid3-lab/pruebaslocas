@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RolUsuario {
+  ADMIN
+  OPERADOR
+  CONSULTA
+}
+
+model Usuario {
+  id            String      @id @default(cuid())
+  email         String      @unique
+  nombre        String
+  contrasenaHash String
+  rol           RolUsuario
+  creadoEn      DateTime    @default(now())
+  envios        Envio[]
+}
+
+model Zona {
+  id          String   @id @default(cuid())
+  nombre      String   @unique
+  descripcion String?
+  geojson     Json
+  cps         CodigoPostal[]
+  creadoEn    DateTime @default(now())
+}
+
+model CodigoPostal {
+  id         String   @id @default(cuid())
+  codigo     String   @unique
+  ciudad     String
+  provincia  String
+  latitud    Float
+  longitud   Float
+  zonaId     String?
+  zona       Zona?    @relation(fields: [zonaId], references: [id])
+  envios     Envio[]
+}
+
+model Envio {
+  id               String   @id @default(cuid())
+  referencia       String   @unique
+  estado           String
+  codigoPostalId   String
+  codigoPostal     CodigoPostal @relation(fields: [codigoPostalId], references: [id])
+  usuarioCreadorId String
+  usuarioCreador   Usuario @relation(fields: [usuarioCreadorId], references: [id])
+  creadoEn         DateTime @default(now())
+}
